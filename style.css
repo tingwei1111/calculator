@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light;
+  --bg: #f2f5fb;
+  --panel: #ffffff;
+  --text: #1b2330;
+  --muted: #6d7787;
+  --border: #d9e0ec;
+  --operator: #e7efff;
+  --equal: #1f6bff;
+  --equal-text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Avenir Next", "Noto Sans TC", "PingFang TC", sans-serif;
+  background:
+    radial-gradient(circle at 20% 20%, #e2ebff 0%, transparent 35%),
+    radial-gradient(circle at 80% 80%, #e7f6ff 0%, transparent 40%),
+    var(--bg);
+  color: var(--text);
+}
+
+.calculator {
+  width: min(90vw, 360px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(16, 35, 80, 0.12);
+  padding: 18px;
+}
+
+.display {
+  padding: 10px;
+  min-height: 96px;
+  display: grid;
+  align-content: end;
+  gap: 6px;
+}
+
+.expression {
+  min-height: 22px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.result {
+  font-size: 2rem;
+  text-align: right;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.keys {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 12px;
+  min-height: 54px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.06s ease, filter 0.16s ease;
+}
+
+button:hover {
+  filter: brightness(0.98);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+[data-operator],
+[data-action="percent"] {
+  background: var(--operator);
+}
+
+.equals {
+  background: var(--equal);
+  color: var(--equal-text);
+  border-color: #1453cb;
+}
